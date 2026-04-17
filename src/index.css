@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Times+New+Roman&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Times New Roman', Times, serif;
+  --font-sans: 'Times New Roman', Times, serif;
+  --font-anton: 'Anton', 'Impact', 'Arial Black', sans-serif;
+  
+  --color-charcoal: #121212;
+  --color-cool-gray: #2C2C2C;
+  --color-accent-gray: #4A4A4A;
+  --color-soft-ivory: #FAF9F6;
+  --color-blue-400: #00b4ff;
+  --color-green-400: #00FF00;
+}
+
+body {
+  font-family: var(--font-serif);
+  background-color: var(--color-charcoal);
+  color: var(--color-soft-ivory);
+}
+
+h1, h2, h3, h4, h5, h6, .font-anton {
+  font-family: var(--font-anton);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.glow-red { background: radial-gradient(circle, rgba(255,50,50,0.8) 0%, rgba(255,0,0,0) 70%); }
+.glow-yellow { background: radial-gradient(circle, rgba(255,200,0,0.8) 0%, rgba(255,160,0,0) 70%); }
+.glow-blue { background: radial-gradient(circle, rgba(0,180,255,0.8) 0%, rgba(0,100,255,0) 70%); }
+

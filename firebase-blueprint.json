@@ -1,0 +1,28 @@
+{
+  "entities": {
+    "WaterReading": {
+      "title": "Water Reading",
+      "description": "Telemetry data from an ESP32 sensor",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "maxLength": 64 },
+        "lat": { "type": "number" },
+        "lon": { "type": "number" },
+        "ph": { "type": "number" },
+        "tds": { "type": "number" },
+        "turbidity": { "type": "number" },
+        "temperature": { "type": "number" },
+        "qualityScore": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["username", "lat", "lon", "ph", "tds", "turbidity", "temperature", "qualityScore", "visibility", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/waterReadings/{readingId}": {
+      "schema": { "$ref": "#/entities/WaterReading" },
+      "description": "Store for global water telemetry points."
+    }
+  }
+}

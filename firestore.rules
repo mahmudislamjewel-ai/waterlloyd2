@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net
+    match /{document=**} { 
+      allow read, write: if false; 
+    }
+
+    // Phase 3: Primitive Definition
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    function isValidReading(data) {
+      return data.keys().hasAll(['username', 'lat', 'lon', 'ph', 'tds', 'turbidity', 'temperature', 'qualityScore', 'visibility', 'createdAt'])
+        && data.keys().size() == 10
+        && data.username is string && data.username.size() > 0 && data.username.size() <= 64
+        && data.lat is number
+        && data.lon is number
+        && data.ph is number
+        && data.tds is number
+        && data.turbidity is number
+        && data.temperature is number
+        && data.qualityScore is number
+        && data.visibility == 'public'
+        && data.createdAt == request.time;
+    }
+
+    match /waterReadings/{readingId} {
+      allow get: if existing().visibility == 'public';
+      
+      // Secure List Query (Pillar 8)
+      allow list: if resource.data.visibility == 'public';
+      
+      // Permit creation ONLY if the data structurally matches the safe schema.
+      // (Used by ESP32 devices directly or via Vercel relay proxy).
+      allow create: if isValidId(readingId) && isValidReading(incoming());
+      
+      // Immutable append-only log
+      allow update, delete: if false;
+    }
+  }
+}
